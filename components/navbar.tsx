@@ -24,7 +24,7 @@ export default function Navbar(){
             <>
               <Link href="/dashboard">
                 <Button variant="ghost" className="text-gray-700 hover:text-black">
-                  Dashboard
+                  Board
                 </Button>
               </Link>
 

@@ -2,6 +2,7 @@ import KanbanBoard from "@/components/kanban-board";
 import { getSession } from "@/lib/auth/auth"
 import connectDB from "@/lib/db";
 import { Board } from "@/lib/models";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
@@ -38,7 +39,12 @@ async function DashboardPage() {
     <div className="min-h-screen bg-white">
       <div className="container mx-auto p-6">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-black">{board.name}</h1>
+          <div className="md:flex">
+            <h1 className="text-3xl font-semibold text-black">
+              Welcome Back, {session.user.name}!
+            </h1>
+            <span className="ml-3"><Image src="/Waving-Hand.svg" alt="Organize Applications" width={35} height={30}/></span>
+          </div>
           <p className="text-gray-600">Track your job applications</p>
         </div>
         <KanbanBoard board={board} userId={session.user.id}/>
